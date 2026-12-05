@@ -17,7 +17,7 @@
     },
     "ios": {
       "bundleIdentifier": "com.rashtrafarm.app",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "supportsTablet": false,
       "infoPlist": {
         "NSCameraUsageDescription": "Rashtrafarm uses the camera to scan goat QR ear tags and take photos, for example to open goat #A-102's record or attach a photo to a vaccination task.",
