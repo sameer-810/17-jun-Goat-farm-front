@@ -33,12 +33,22 @@
     "newHere": "Rashtrafarm पर नए हैं?",
     "forgotPassword": "पासवर्ड भूल गए?",
     "register": "अपना खाता बनाएँ",
-    "registerSubtitle": "अपना फार्म खाता सेट करें।",
+    "registerSubtitle": "अपना फ़ार्म शुरू करें, या उस फ़ार्म से जुड़ें जिसके साथ आप काम करते हैं।",
     "haveAccount": "पहले से खाता है?",
     "resetPassword": "पासवर्ड रीसेट करें",
     "verifyEmail": "अपना ईमेल सत्यापित करें",
     "verificationCode": "सत्यापन कोड",
-    "invalidCredentials": "अमान्य क्रेडेंशियल। कृपया पुनः प्रयास करें।"
+    "invalidCredentials": "अमान्य क्रेडेंशियल। कृपया पुनः प्रयास करें।",
+    "startFarm": "नया फ़ार्म शुरू करें",
+    "startFarmHint": "मैं बकरी फ़ार्म चलाता हूँ",
+    "joinFarm": "फ़ार्म से जुड़ें",
+    "joinFarmHint": "मेरे फ़ार्म ने मुझे कोड दिया है",
+    "farmName": "फ़ार्म का नाम",
+    "farmNamePlaceholder": "जैसे: हरियाली बकरी फ़ार्म",
+    "farmNameRequired": "अपने फ़ार्म का नाम लिखें।",
+    "joinCode": "जुड़ने का कोड",
+    "joinCodeHint": "अपने फ़ार्म मालिक से 6 अक्षरों का कोड लें।",
+    "joinCodeRequired": "अपने फ़ार्म का कोड लिखें।"
   },
   "roles": {
     "owner": "मालिक",
@@ -55,5 +65,14 @@
     "clientSubtitle": "आपकी बकरियाँ और बिल।",
     "vetSubtitle": "स्वास्थ्य और उपचार।",
     "comingSoon": "अगले चरण में आ रहा है"
+  },
+  "profile": {
+    "yourFarm": "आपका फ़ार्म",
+    "joinCodeExplain": "क्लाइंट इस कोड से साइन अप करके आपके फ़ार्म से जुड़ते हैं।",
+    "shareCode": "कोड भेजें",
+    "newCode": "नया कोड",
+    "newCodeTitle": "नया कोड बनाएँ?",
+    "newCodeBody": "पुराना कोड काम करना बंद कर देगा। जो लोग पहले से जुड़े हैं, वे आपके फ़ार्म में बने रहेंगे।",
+    "shareMessage": "Rashtrafarm ऐप पर {{farm}} से जुड़ें: App Store या Play Store से ऐप डाउनलोड करें, \"खाता बनाएँ\" → \"फ़ार्म से जुड़ें\" चुनें, और कोड {{code}} डालें।"
   }
 }

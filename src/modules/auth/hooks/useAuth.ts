@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { authApi } from "@modules/auth/api/authApi";
 import {
   AuthResponse,
@@ -9,13 +9,18 @@ import {
   VerifyEmailPayload,
 } from "@modules/auth/types";
 import { useAuthStore } from "@shared/store/useAuthStore";
+import { FARM_QUERY_KEY } from "@modules/farm/hooks/useFarm";
 
 export const useLogin = () => {
   const setAuth = useAuthStore((s) => s.setAuth);
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (payload: LoginPayload) => authApi.login(payload),
     onSuccess: (res: AuthResponse) => {
       if (res.success && res.data) {
+        // Start from an empty cache, then prime the farm we just got back.
+        qc.removeQueries();
+        if (res.data.farm) qc.setQueryData(FARM_QUERY_KEY, res.data.farm);
         setAuth(res.data.user, res.data.accessToken, res.data.refreshToken);
       }
     },
@@ -24,10 +29,14 @@ export const useLogin = () => {
 
 export const useRegister = () => {
   const setAuth = useAuthStore((s) => s.setAuth);
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (payload: RegisterPayload) => authApi.register(payload),
     onSuccess: (res: AuthResponse) => {
       if (res.success && res.data) {
+        // Start from an empty cache, then prime the farm we just got back.
+        qc.removeQueries();
+        if (res.data.farm) qc.setQueryData(FARM_QUERY_KEY, res.data.farm);
         setAuth(res.data.user, res.data.accessToken, res.data.refreshToken);
       }
     },

@@ -35,6 +35,7 @@ import {
 } from "@modules/goat/hooks/useGoats";
 import { WeightEntry } from "@modules/goat/types";
 import { exportGoatPassport } from "@modules/goat/passport";
+import { useFarmName } from "@modules/farm/hooks/useFarm";
 import { mediaUrl } from "@modules/goat/screens/GoatListScreen";
 import { WeightSparkline } from "@modules/goat/components/WeightSparkline";
 import { useGoatProfitability } from "@modules/finance/hooks/useFinance";
@@ -110,6 +111,8 @@ export default function GoatProfileScreen() {
       ],
     );
 
+  const farmName = useFarmName();
+
   if (isLoading || !goat) {
     return (
       <View style={styles.center}>
@@ -125,6 +128,7 @@ export default function GoatProfileScreen() {
         goat,
         photoUrl: goat.photo ? mediaUrl(goat.photo) : undefined,
         qrDataUrl: qr?.dataUrl,
+        farmName,
       });
     } catch {
       Alert.alert("Couldn't create passport", "Please try again.");

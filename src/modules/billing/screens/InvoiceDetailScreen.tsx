@@ -24,6 +24,7 @@ import {
 } from "@modules/billing/hooks/useBilling";
 import { INVOICE_TONE } from "@modules/billing/types";
 import { useAuthStore } from "@shared/store/useAuthStore";
+import { useFarmName } from "@modules/farm/hooks/useFarm";
 import { palette, radius, shadows } from "@shared/designSystem";
 import {
   Text,
@@ -59,6 +60,7 @@ export default function InvoiceDetailScreen() {
   const recordOffline = useRecordOffline();
   const cancelInvoice = useCancelInvoice();
   const reversePayment = useReversePayment();
+  const farmName = useFarmName();
 
   if (isLoading || !data) {
     return (
@@ -250,7 +252,7 @@ export default function InvoiceDetailScreen() {
                 onPress={() =>
                   openWhatsApp(
                     invoice.client?.phone,
-                    `Hi ${invoice.client?.name || "there"}, your Rashtrafarm Ad Pali bill ${invoice.invoiceNo} for ${invoice.period} is ₹${invoice.total.toLocaleString("en-IN")}, due ${fmtDate(invoice.dueDate)}. Kindly clear it at your convenience. Thank you!`,
+                    `Hi ${invoice.client?.name || "there"}, your ${farmName} Ad Pali bill ${invoice.invoiceNo} for ${invoice.period} is ₹${invoice.total.toLocaleString("en-IN")}, due ${fmtDate(invoice.dueDate)}. Kindly clear it at your convenience. Thank you!`,
                   )
                 }
               />

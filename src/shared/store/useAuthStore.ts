@@ -5,6 +5,7 @@ import { Platform } from "react-native";
 import { decode } from "base-64";
 import axios from "axios";
 import { environment } from "@config/env";
+import { queryClient } from "@api/queryClient";
 
 // RN's JS engine sometimes lacks `atob` (used by base64 JWT decoding below).
 const runtimeGlobal = globalThis as unknown as { atob?: typeof decode };
@@ -26,6 +27,7 @@ export interface User {
   permissions: string[];
   clientId: string | null;
   staffId: string | null;
+  farmId?: string | null;
   language: "en" | "hi";
   currency: string;
   emailVerified: boolean;
@@ -106,6 +108,8 @@ export const useAuthStore = create<AuthState>()(
 
       logout: async () => {
         await secureStorage.removeItem("goat-auth-storage");
+        // Drop every cached farm record so the next sign-in starts clean.
+        queryClient.removeQueries();
         set({
           user: null,
           token: null,

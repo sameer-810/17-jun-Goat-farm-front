@@ -33,12 +33,22 @@
     "newHere": "New to Rashtrafarm?",
     "forgotPassword": "Forgot password?",
     "register": "Create your account",
-    "registerSubtitle": "Set up your farm account.",
+    "registerSubtitle": "Start your own farm, or join the farm you work with.",
     "haveAccount": "Already have an account?",
     "resetPassword": "Reset password",
     "verifyEmail": "Verify your email",
     "verificationCode": "Verification code",
-    "invalidCredentials": "Invalid credentials. Please try again."
+    "invalidCredentials": "Invalid credentials. Please try again.",
+    "startFarm": "Start a new farm",
+    "startFarmHint": "I run a goat farm",
+    "joinFarm": "Join a farm",
+    "joinFarmHint": "My farm gave me a code",
+    "farmName": "Farm name",
+    "farmNamePlaceholder": "e.g. Green Valley Goat Farm",
+    "farmNameRequired": "Enter your farm's name.",
+    "joinCode": "Join code",
+    "joinCodeHint": "Ask your farm owner for their 6-character code.",
+    "joinCodeRequired": "Enter the join code from your farm."
   },
   "roles": {
     "owner": "Owner",
@@ -55,5 +65,14 @@
     "clientSubtitle": "Your goats and bills.",
     "vetSubtitle": "Health and treatments.",
     "comingSoon": "Coming in the next phase"
+  },
+  "profile": {
+    "yourFarm": "Your farm",
+    "joinCodeExplain": "Clients sign up with this code to join your farm.",
+    "shareCode": "Share code",
+    "newCode": "New code",
+    "newCodeTitle": "Make a new code?",
+    "newCodeBody": "The old code will stop working. People who already joined stay in your farm.",
+    "shareMessage": "Join {{farm}} on the Rashtrafarm app: download it from the App Store or Play Store, tap Create an account → Join a farm, and enter the code {{code}}."
   }
 }

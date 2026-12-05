@@ -1,5 +1,12 @@
 import React from "react";
-import { View, ScrollView, StyleSheet, Pressable } from "react-native";
+import {
+  View,
+  ScrollView,
+  StyleSheet,
+  Pressable,
+  Share,
+  Alert,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import {
@@ -11,11 +18,14 @@ import {
   ScrollText,
   ChevronRight,
   Trash2,
+  Upload,
+  RefreshCcw,
 } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { useAuthStore } from "@shared/store/useAuthStore";
 import { useLogout } from "@modules/auth/hooks/useAuth";
 import { changeLanguage } from "@modules/localization/i18n";
+import { useMyFarm, useNewJoinCode } from "@modules/farm/hooks/useFarm";
 import { palette, radius, glass } from "@shared/designSystem";
 import {
   Text,
@@ -24,6 +34,7 @@ import {
   Card,
   StatusChip,
   GradientHero,
+  Button,
 } from "@shared/ui";
 
 export default function ProfileScreen() {
@@ -31,7 +42,25 @@ export default function ProfileScreen() {
   const navigation = useNavigation<any>();
   const user = useAuthStore((s) => s.user);
   const logout = useLogout();
+  const { data: farm } = useMyFarm();
+  const newCode = useNewJoinCode();
   if (!user) return null;
+
+  const shareCode = () => {
+    if (!farm?.joinCode) return;
+    Share.share({
+      message: t("profile.shareMessage", {
+        farm: farm.name,
+        code: farm.joinCode,
+      }),
+    }).catch(() => {});
+  };
+
+  const confirmNewCode = () =>
+    Alert.alert(t("profile.newCodeTitle"), t("profile.newCodeBody"), [
+      { text: t("common.cancel"), style: "cancel" },
+      { text: t("profile.newCode"), onPress: () => newCode.mutate() },
+    ]);
 
   const isStaff = user.role === "owner" || user.role === "manager";
 
@@ -74,6 +103,68 @@ export default function ProfileScreen() {
               </VStack>
             </HStack>
           </GradientHero>
+
+          {/* The farm this account belongs to (+ join code for owner/manager) */}
+          {farm && (
+            <Card style={{ marginTop: 16 }} elevation="raised">
+              <VStack gap={12}>
+                <VStack gap={2}>
+                  <Text variant="overline" tone="tertiary">
+                    {t("profile.yourFarm")}
+                  </Text>
+                  <Text variant="h3" tone="primary">
+                    {farm.name}
+                  </Text>
+                </VStack>
+                {farm.joinCode ? (
+                  <VStack gap={10}>
+                    <VStack gap={2}>
+                      <Text variant="label" tone="secondary">
+                        {t("auth.joinCode")}
+                      </Text>
+                      <Text
+                        variant="h2"
+                        tone="accent"
+                        style={{ letterSpacing: 3 }}
+                      >
+                        {farm.joinCode}
+                      </Text>
+                    </VStack>
+                    <Text variant="body-sm" tone="tertiary">
+                      {t("profile.joinCodeExplain")}
+                    </Text>
+                    <HStack gap={10}>
+                      <View style={{ flex: 1 }}>
+                        <Button
+                          label={t("profile.shareCode")}
+                          variant="secondary"
+                          size="sm"
+                          onPress={shareCode}
+                          icon={
+                            <Upload size={16} color={palette.ink[700]} />
+                          }
+                        />
+                      </View>
+                      {user.role === "owner" && (
+                        <View style={{ flex: 1 }}>
+                          <Button
+                            label={t("profile.newCode")}
+                            variant="ghost"
+                            size="sm"
+                            onPress={confirmNewCode}
+                            loading={newCode.isPending}
+                            icon={
+                              <RefreshCcw size={16} color={palette.ink[700]} />
+                            }
+                          />
+                        </View>
+                      )}
+                    </HStack>
+                  </VStack>
+                ) : null}
+              </VStack>
+            </Card>
+          )}
 
           {/* Contact details */}
           <Card style={{ marginTop: 16 }} elevation="raised">

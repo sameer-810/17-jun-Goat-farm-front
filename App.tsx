@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { NavigationContainer } from "@react-navigation/native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -10,12 +10,7 @@ import { View, ActivityIndicator } from "react-native";
 import RootNavigator from "@navigation/RootNavigator";
 import { setupI18n } from "@modules/localization/i18n";
 import { palette } from "@shared/designSystem";
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: { retry: false, refetchOnWindowFocus: false },
-  },
-});
+import { queryClient } from "@api/queryClient";
 
 export default function App() {
   const [i18nReady, setI18nReady] = useState(false);
