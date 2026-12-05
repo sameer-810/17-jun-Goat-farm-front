@@ -1,0 +1,54 @@
+name: Submit iOS build to TestFlight
+
+# Run it by hand from the Actions tab. Uploads an .ipa that "Build iOS (.ipa)"
+# already published as a GitHub Release, so a failed upload doesn't need a
+# new (slow, macOS-billed) build. Runs on a cheap Linux runner: EAS Submit
+# does the actual upload to App Store Connect from Expo's servers.
+#
+# Needs: EXPO_TOKEN secret, ascAppId in eas.json (submit.production.ios), and
+# an App Store Connect API key stored on EAS (`eas credentials` → iOS).
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag that holds the .ipa (e.g. ios-production-2)"
+        required: true
+        default: "ios-production-2"
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install eas-cli
+        run: npm install -g eas-cli
+
+      - name: Install dependencies (so EAS can read the app config)
+        run: npm install
+
+      - name: Download the .ipa from the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download "${{ inputs.release_tag }}" --pattern "*.ipa" --output app-release.ipa
+          ls -l app-release.ipa
+
+      - name: Submit to TestFlight
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          eas submit \
+            --platform ios \
+            --profile production \
+            --path app-release.ipa \
+            --non-interactive
